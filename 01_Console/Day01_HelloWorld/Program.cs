@@ -4,18 +4,37 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
-            Console.WriteLine("안녕!");
-            //주석 : 실행 파일에 포함이 되지 않음. 다른 개발자의 이해를 돕기 위한 것
-            /*
-            여러줄 주석
-            여러줄 주석
-            여러줄 주석
-            */
-            Console.WriteLine("Hello\n World!");  //이스케이프 문자
-            Console.WriteLine("Hello, \"World!\"");  //이스케이프 문자
-            Console.WriteLine("Hello \tWorld!");  //이스케이프 문자
-            Console.WriteLine("Hello \\World!");  //이스케이프 문자
+            for (int i = 1; i <= 5; i++)
+            {
+                for (int j = 0; j < i; j++)
+                {    
+                    Console.Write("*");
+                }
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+            for (int i = 1; i <= 9; i = i + 2) // 1,3,5,7,9
+            {
+                // (9 - i) / 2 만큼 띄어쓰기
+                for (int j = 0; j < (9 - i) / 2 ; j++)
+                {    
+                    Console.Write(" ");
+                }
+                for (int j = 0; j < i; j++)
+                {    
+                    Console.Write("*");
+                }
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+            for (int i = 1; i <= 5; i++)
+            {
+                for (int j = 1; j <= i; j++)
+                {    
+                    Console.Write(j);
+                }
+                Console.WriteLine();
+            }
         }
     }
 }
