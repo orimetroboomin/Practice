@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Day01_HelloWorld/Day01_HelloWorld.csproj" />
+  <Project Path="Day02_VariablesAndInput/Day02_VariablesAndInput.csproj" />
 </Solution>
