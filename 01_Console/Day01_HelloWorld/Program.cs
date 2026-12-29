@@ -16,6 +16,8 @@
             Console.WriteLine("Hello, \"World!\"");  //이스케이프 문자
             Console.WriteLine("Hello \tWorld!");  //이스케이프 문자
             Console.WriteLine("Hello \\World!");  //이스케이프 문자
+
+            Console.ReadKey();
         }
     }
 }
