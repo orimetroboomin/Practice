@@ -55,7 +55,7 @@ namespace Day02_VariablesAndInput
                 Environment.Exit(0);
             }
             float hpRatio = remainingHp/hp*100;
-            Console.WriteLine($"Critical Hit! ({remainingHp}/{hp}) {hpRatio}%");   
+            Console.WriteLine($"Critical Hit! ({remainingHp}/{hp}) {hpRatio:F2}%");   
         }
     }
 }
