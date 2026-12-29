@@ -6,132 +6,59 @@ namespace Day02_VariablesAndInput
     {
         static void Main(string[] args)
         {
+            // 캐릭터 상태창 만들기
+            // 캐릭터 이름(string), 레벨(int), 현재 경험치(float), 스킬 사용 가능 여부(bool) 변수를 만들고 값 저장 (직접 대입 또는 입력받기)
+            // 경험치는 소수점 첫째 자리까지(:F1) 표시되도록 문자열 보간으로 출력
+            // 출력 예시: [전사] 홍길동은(는) 12레벨이고 67.5%의 경험치를 가지고 있습니다. (스킬 준비: True)
             Console.WriteLine("Day02");
 
-            int level; // 선언 : int 타입으로 level 이라는 이름의 변수를 만들었다.
-            level = 1; // 대입 : level이라는 변수에 값을 넣었다.
-
-            int hp = 100; // 초기화 : 선언과 동시에 값을 대입.
-            int mp = 20;
-
+            string name = "";
+            int level = 0;
             float exp = .75f;
-            int gold = 123456789;
-            gold = 123_456_789; //언더바 숫자에 끼워도 없는 취급.
-
-            string name = "요이";
-
-            // int mp;
-            // Console.WriteLine($"마나 : {mp}"); 초기화 하지 않은 변수는 사용 불가
-
-            // camelCase 소문자 시작, 새 단어는 첫글자 대문자.
-            // playerHP, moveSpeed, isDead
-            // PascalCase : 대문자 시작, 새 단어는 첫글자 대문자.
-            // MoveFoarward, TurnLeft, FireBullet
-
-            // 데이터 타입
-            // 변수의 크기와 담을 수 있는 데이터의 종류를 결정하는 틀
-            // ex) int, float, bool, string
-
-            // int : 정수형, 약 -21억 ~ +21억 (32비트)
-            // int number = 4000000000; <- 범위가 벗어나면 컴파일 에러가 뜬다.
-
-            // float : 실수형, 32비트. 
-            // 부동소수점의 한계 :  기본적으로 오차가 있음. (약 7자리까지는 유효)
-            // 0.1f + 0.2f != 0.3f 
-            // f 꼭 붙일 것. 안 붙이면 더블
-
-            // bool : True of False.
-            // 변수 이름 앞에 is, can, has 등을 많이 붙여 사용
-
-            // string : 문자열. 여러개의 글자 저장. 불변 타입 (수정이 불가능한 타입).
-            // string name = "요이";
-            // name = "엄"; 내부적으로 메무리를 고쳐쓰는게 아니라 새로운 메모리를 잡고 거기에 넣음.
-            // name = "아 예?" + "줴줴이야" 매번 새로운 메모리를 잡는다. 가비지 많이 나옴. 조심
-
-            // var 키워드 : 오른쪽의 값을 보고 컴파일러가 컴파일 타임에 자동으로 타입을 추론. 걍 쓰지 마셈
-            // var strength = 10; 선언과 동시에 초기화 필수
-            // var dex; dex = 20; <- 엄
-            
-            // 값타임(Value Type)과 참조타입(Reference Type)
-            // 값타입 = 구조체 = 스택에 저장
-            // 참조타입 = 클래스 = 힙에 저장
-
-            // 안좋은 예시. 가독성 나쁨, 임시문자열 많이 생성됨 = 가비지 많이 나옴
-            Console.WriteLine("이름 : " + name + ", 레벨 : " + level); 
-
-            // C printf와 유사한 방식
-            Console.WriteLine("이름 : {0}, 레벨 : {1}", name, level);
-
-            // 문자열 보간 방식, 이거 쓰셈
-            Console.WriteLine($"이름 : {name}, 레벨 : {level}");
-            Console.WriteLine($"이름 : {name}, 레벨 : {level}, 경험치 : {exp}");
-            Console.WriteLine($"이름 : {name}, 레벨 : {level}, 경험치 : {exp:F1}");
-            Console.WriteLine($"이름 : {name}, 레벨 : {level}, 경험치 : {exp:F5}");
-            Console.WriteLine($"이름 : {name}, 레벨 : {level}, 경험치 : {exp}, 골드 : {gold:N0}");
-
-            int number = 123;
-            Console.WriteLine($"Number : {number:D5}");
-
-            string path = "C:\\Test\\a.txt";
-            path = @"C:\Test\a.txt"; // 쌍따옴표 앞에 @붙으면 문자열은 무조건 폴더경로
-            path = @$"C:\Test\{name}"; // 동시에 쓰면 이런것도 됨
+            bool canUseSkill = false;
 
             // 입력처리
-            Console.Write("Input your name : ");
-            string inputName = Console.ReadLine();
-            Console.WriteLine($"Welcome, {inputName}.");
+            Console.Write("Input character name : ");
+            name = Console.ReadLine();
 
-            // 문자열 파싱
-            int age = 0;
-            Console.Write("Input your age : ");
-            string inputAge = Console.ReadLine();
-            // age = int.Parse(inputAge); 매우 위험함
-            bool result = int.TryParse(inputAge, out age);
-            Console.WriteLine($"Your age is : {age}");
+            Console.Write("Input character level : ");
+            string inputLevel = Console.ReadLine();
+            bool levelResult = int.TryParse(inputLevel, out level);
 
-            // 산술연산자 (+-*/%)
-            int a = 10;
-            int b = 3;
-            Console.WriteLine($"a + b = {a+b}"); // 13
-            Console.WriteLine($"a - b = {a-b}"); // 7
-            Console.WriteLine($"a * b = {a*b}"); // 30  
-            Console.WriteLine($"a / b = {a/b}"); // 3
-            Console.WriteLine($"a % b = {a%b}"); // 1 (특정 구간 반복할 때 많이씀)
+            Console.Write("Input character exp : ");
+            string inputExp = Console.ReadLine();
+            bool expResult = float.TryParse(inputExp, out exp);
 
-            // 대입연산자 (=)
+            Console.Write("can character use Skill (True or False): ");
+            string inputSkill = Console.ReadLine();
+            bool skillResult = bool.TryParse(inputSkill, out canUseSkill);
 
-            // 산술대입연산자
-            a += b; // a = a + b
-            a -= b; // a = a - b
-            a *= b; // a = a * b
-            a /= b; // a = a / b
-            a %= b; // a = a % b
+            // 상태창 출력
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-            // 증강 연산자
-            a++; ++a; // 웬만하면 단독으로 사용, 다른식과 안섞는게 좋음.
-            b--;
+            int[,] top    = { { 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4 } };
+            int[,] middle = { { 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 10 } };
+            int[,] bottom = { { 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6 } };
 
-            // 브레이크 포인트 (F9 토글 형식)
-            // 브레이크 포인트 우클릭시 특정 조건 만족시에만 멈추게 할 수도 있다.
-            for(int i = 0; i <= 10; i++)
+            Console.WriteLine();
+            PrintMap(top);
+            Console.WriteLine($" [전사] {name}");
+            PrintMap(middle);
+            Console.WriteLine($" 레벨 : {level}");
+            Console.WriteLine($" 경험치 : {exp:F1}%");
+            Console.WriteLine($" 스킬 준비 : {canUseSkill}");
+            PrintMap(bottom);
+
+            Console.Write($"[전사] {name}은(는) {level}레벨이고 {exp:F1}%의 경험치를 가지고 있습니다. (스킬 준비: ");
+            if (canUseSkill)
             {
-               Console.WriteLine($"i = {i}");
+                Console.WriteLine("가능)");
+            }
+            else
+            {
+                Console.WriteLine("불가능)");
             }
 
-            int[,] map =
-            {
-                { 3, 1, 1, 1, 1, 1, 1, 1, 4 },
-                { 2, 0, 0, 0, 0, 0, 0, 0, 2 },
-                { 9, 1, 1, 1, 1, 1, 1, 1, 10 },
-                { 2, 0, 0, 0, 0, 0, 0, 0, 2 },
-                { 5, 1, 1, 1, 1, 1, 1, 1, 6 },
-            };
-
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
-            PrintMap(map);
-
-            Test myTest = new();
-            myTest.TestFunction();
         }
         static void PrintMap(int[,] map)
         {
