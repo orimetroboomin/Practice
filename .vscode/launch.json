@@ -17,6 +17,12 @@
             "type": "dotnet",
             "request": "launch",
             "projectPath": "${workspaceFolder}/01_Console/Day02_VariablesAndInput/Day02_VariablesAndInput.csproj"
+        },
+        {
+            "name": "C#: Day03_Conditionals",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/01_Console/Day03_Conditionals/Day03_Conditionals.csproj"
         }
     ]
 }

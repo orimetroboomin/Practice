@@ -1,0 +1,179 @@
+비교 연산자
+
+양변의 두 값을 비교해서 bool 형식으로 결과를 리턴하는 연산자.
+
+== 같으면 true
+!= 다르면 true
+<  왼쪽이 작으면 true
+<= 왼쪽이 작거나 같으면 true
+>  오른쪽이 작으면 true
+>= 오른쪽이 작거나 같으면 true
+
+논리 연산자
+and &&, or ||, not !
+and 같은경우 앞 식이 false인 순간 넘어감, or 의 경우는 true인 순간
+
+int hp = 30;
+if( 0 < hp && hp < 100); //0 < hp < 100
+
+제어문
+if문 : () true 일때만 {} 코드 실행
+
+if(1) 같은거 안됨 안에는 무조건 bool 타입. c 나 파이썬이랑 다름
+
+float a = 20.0f;
+float b = 20.0f;
+if(a == b){}// float 으로 if 문 쓰지 말것 걍 하지마
+
+string str1 = "Hello";
+string str2 = "hello";
+if(str1 == str2){} // 문자열 비교도 웬만하면 하지마셈 엄청 느림 앞에서 부터 글자 하나씩 비교해서
+
+if-else문
+() true if{} 실행 () false else{} 실행
+예시
+
+Console.Write("Enter Score.");
+string input = Console.ReadLine() ?? ""; // ?? 왼쪽 null 오른쪽 넘김
+if (int.TryParse(input, out int parsedScore))
+{
+    if(parsedScore >= 90)
+    {
+        Console.WriteLine("Good Grader");   
+    }
+    else if(parsedScore >= 60)
+    {
+        Console.WriteLine("Passed");   
+    }
+    else
+    {
+        Console.WriteLine("Failed");   
+    }
+}
+
+
+스코핑 : 블록 안에서 선언된 변수는 블록 안에서만 접근 가능하도록 제한함.
+
+삼항연산자 
+int current = 30;
+string lifeStatus = current > 0 ? "생존" : "사망";
+
+switch 문 예시
+Console.Write("직업을 선택하세요. (1.전사, 2:마법사, 3:궁수)");
+string jobInput = Console.ReadLine();
+if (int.TryParse(jobInput, out int jobNumber))
+{
+    switch (jobNumber) // 현재는 매직넘버를 사용하고 있는데 enum, 상수 쓰는게 바람직함
+    {
+        case 1:
+            Console.WriteLine("전사를 선택 했습니다.");
+            break;
+        case 2:
+            Console.WriteLine("마법사를 선택 했습니다.");
+            break;
+        case 3:
+            Console.WriteLine("궁수를 선택 했습니다.");
+            break;
+        default:
+            Console.WriteLine("잘못된 선택입니다.");
+            break;
+    }
+}
+// switch experssion과 패턴매칭
+int score = 85;
+string grade = score switch
+{
+    < 0 or 100 => "잘못된 점수",
+    >= 90 => "A",
+    >= 80 and < 90 => "B",
+    >= 70  => "C",
+    >= 60  => "D",
+    _  => "F" // 디폴트
+};
+
+//(hp > 0 && hp <= 30)
+hp is > 0 and <= 30
+jobNumber is not 0 같은것도 됨 
+
+int currentHP = 25;
+int maxHP = 100;
+float hpRatio = ((float)currentHP / maxHP) * 100.0f;
+string hpStatus = hpRatio switch
+{
+    <= 0.0f  => "사망",
+    <= 30.0f => "위험",
+    <= 60.0f => "주위",
+    _        => "안전"
+};
+
+
+// 값을 입력 받아서 봄 여름 가을 겨울 출력해보기
+Console.WriteLine("월을 숫자로 입력하세요.");
+string inputMonth = Console.ReadLine();
+
+if (int.TryParse(inputMonth, out int monthNumber))
+{   
+    if (monthNumber is < 1 or > 12) 
+    {
+        Console.WriteLine($"잘못된 범위 입니다."); 
+        return;
+    }
+
+    string season = monthNumber switch
+    {
+        >= 3 and < 6 => "봄",
+        >= 6 and < 9 => "여름",
+        >= 9 and < 11 => "가을",
+        _ => "겨울"
+    };
+    Console.WriteLine($"{season} 입니다.");
+}
+
+반복문
+
+for, while, foreach
+
+for(초기식 ; 조건식 ; 증감식){} // 초기식 안에서 선언된 변수의 스코프는 for 문 안이다.
+
+for(int i = 0; i < 10; i++)
+{
+    Console.WriteLine($"{i}");
+}
+
+for(int i = 10; i > 0; i--)
+{
+    Console.WriteLine($"{i}");
+}
+
+반복문 테스트의 엣지 테스트 값 3개 시작, 끝, 중간
+
+while(조건문){}, do{}while(조건문) 조건문 true 면 계속 반복 do-while은 일단 한번 실행후 조건봄
+
+int monsterHP = 100;
+while(monsterHP > 0)
+{
+    Console.WriteLine($"{monsterHP}");
+    mosterHP -= 10;
+}
+
+무한루프 조심.
+
+break와 continue
+break 반복문 걍 나감
+continue 이번 반복스킵
+
+foreach 
+묶음데이터(콜렉션) 에서 요소를 처음부터 끝까지 순서대로 하나씩 처리해야 할 때 사용.
+int[] testNums = {1,2,3,4,5};
+foreach (int num in testNums)
+{
+    Console.WriteLine($"num = {num}");
+}
+
+string playerName = "abcde";
+foreach(char ch in playerName)
+{
+    Console.WriteLine($"글자 = {ch}");
+}
+
+foreach 돌아가는 도중 원본 콜렉션의 크기가 변하면 안된다. 읽으때만 쓰자.
