@@ -37,11 +37,9 @@ namespace Day03_Conditionals
             {
                 PlayerGuess();
             }
-
             if (playerHP <= 0)
             {
                 Console.WriteLine($"게임 오버! 정답은 {randomNumber}이었습니다.");
-
             }
             else
             {
@@ -52,27 +50,22 @@ namespace Day03_Conditionals
         void PlayerGuess()
         {
             Console.Write("숫자를 입력하세요. : ");
-
             if (!int.TryParse(Console.ReadLine(), out int guessedNumber))
             {
                 Console.WriteLine("숫자가 아닙니다.");
                 return;
             }
-
             if (guessedNumber is < 1 or > 100)
             {
                 Console.WriteLine("1에서 100 사이가 아닙니다.");
                 return;
             }
-
             count++;
-
             if (guessedNumber == randomNumber)
             {
                 winCondition = true;
                 return;
             }
-
             Console.WriteLine(guessedNumber > randomNumber ? "DOWN!" : "UP!");
             TakeDamage();
         }
@@ -81,7 +74,6 @@ namespace Day03_Conditionals
         {
             int damage = random.Next(10, 16);
             playerHP -= damage;
-
             Console.WriteLine($"피해량: {damage}, 남은 체력: {playerHP}");
         }
     }
