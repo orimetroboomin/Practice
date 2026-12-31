@@ -23,6 +23,12 @@
             "type": "dotnet",
             "request": "launch",
             "projectPath": "${workspaceFolder}/01_Console/Day03_Conditionals/Day03_Conditionals.csproj"
+        },
+        {
+            "name": "C#: Day04_ConstEnumBitwise",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/01_Console/Day04_ConstEnumBitwise/Day04_ConstEnumBitwise.csproj"
         }
     ]
 }
