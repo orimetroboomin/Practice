@@ -1,8 +1,4 @@
-﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
-
-namespace Day03_Conditionals
+﻿namespace Day03_Conditionals
 {
     // 컴퓨터가 1에서 100사이의 랜덤한 숫자 하나 고르기
     // 플레이어가 숫자를 맞출 때까지 반복해서 입력을 받습니다.
@@ -37,14 +33,7 @@ namespace Day03_Conditionals
             {
                 PlayerGuess();
             }
-            if (playerHP <= 0)
-            {
-                Console.WriteLine($"게임 오버! 정답은 {randomNumber}이었습니다.");
-            }
-            else
-            {
-                Console.WriteLine($"정답! {count}번만에 맞췄습니다.");
-            }
+            Endgame();
         }
 
         void PlayerGuess()
@@ -69,12 +58,26 @@ namespace Day03_Conditionals
             Console.WriteLine(guessedNumber > randomNumber ? "DOWN!" : "UP!");
             TakeDamage();
         }
-
         void TakeDamage()
         {
             int damage = random.Next(10, 16);
             playerHP -= damage;
+            if (playerHP < 0)
+            {
+                playerHP = 0;
+            }
             Console.WriteLine($"피해량: {damage}, 남은 체력: {playerHP}");
+        }
+        void Endgame()
+        {
+            if (playerHP <= 0)
+            {
+                Console.WriteLine($"게임 오버! 정답은 {randomNumber}이었습니다.");
+            }
+            else
+            {
+                Console.WriteLine($"정답! {count}번만에 맞췄습니다.");
+            }
         }
     }
 }
