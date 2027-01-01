@@ -27,6 +27,12 @@ class Program
     const int Seed = 67;
     const int MinDamage = 5;
     const int MaxDamage = 15;
+    const int BleedDamage = 5;
+    const int CriticalChance = 10;
+    const int WeaknessChance = 5;
+    const int StunChance = 5;
+    const int BleedChance = 10;
+    const int DizzyChance = 10;
     const string Divider = "-----------------------";
     Random random = new Random(Seed);
 
@@ -46,7 +52,7 @@ class Program
             _ = Console.ReadLine();
             Console.WriteLine(Divider);
             Attack();
-            if (npcHp > 0) EnemyAttack();
+            if (playerHp > 0 && npcHp > 0) EnemyAttack();
             Console.WriteLine(Divider);
         }
         if (playerHp > 0) Win();
@@ -59,6 +65,12 @@ class Program
 
     void Attack()
     {
+        if ((playerStatus & StatusEffect.Bleed) != 0)
+        {
+            Console.WriteLine("출혈 상태입니다. 5 데미지를 입습니다.");
+            playerHp -= BleedDamage;
+            if (playerHp <= 0) return;
+        }
         if ((playerStatus & StatusEffect.Stun) != 0)
         {
             Console.WriteLine("기절 상태입니다. 턴을 넘깁니다.");
@@ -67,15 +79,22 @@ class Program
         }
         Console.Write("플레이어의 공격! ");
         int damage = RollDamage();
-        AddNpcEffect(5, StatusEffect.Weakness);
-        AddNpcEffect(5, StatusEffect.Stun);
-        AddNpcEffect(10, StatusEffect.Bleed);
-        AddNpcEffect(10, StatusEffect.Dizzy);
+        AddNpcEffect(WeaknessChance, StatusEffect.Weakness);
+        AddNpcEffect(StunChance, StatusEffect.Stun);
+        AddNpcEffect(BleedChance, StatusEffect.Bleed);
+        AddNpcEffect(DizzyChance, StatusEffect.Dizzy);
         npcHp -= ApplyEffects(damage, playerStatus, npcStatus);
+        return;
     }
 
     void EnemyAttack()
     {
+        if ((npcStatus & StatusEffect.Bleed) != 0)
+        {
+            Console.WriteLine("출혈 상태입니다. 5 데미지를 입습니다.");
+            npcHp -= BleedDamage;
+            if (npcHp <= 0) return;
+        }
         if ((npcStatus & StatusEffect.Stun) != 0)
         {
             Console.WriteLine("기절 상태입니다. 턴을 넘깁니다.");
@@ -84,17 +103,18 @@ class Program
         }
         Console.Write("적의 공격! ");
         int damage = RollDamage();
-        AddPlayerEffect(5, StatusEffect.Weakness);
-        AddPlayerEffect(5, StatusEffect.Stun);
-        AddPlayerEffect(10, StatusEffect.Bleed);
-        AddPlayerEffect(10, StatusEffect.Dizzy);
+        AddPlayerEffect(WeaknessChance, StatusEffect.Weakness);
+        AddPlayerEffect(StunChance, StatusEffect.Stun);
+        AddPlayerEffect(BleedChance, StatusEffect.Bleed);
+        AddPlayerEffect(DizzyChance, StatusEffect.Dizzy);
         playerHp -= ApplyEffects(damage, npcStatus, playerStatus);
+        return;
     }
 
     int RollDamage()
     {
         int damage = random.Next(MinDamage, MaxDamage + 1);
-        if (RollDice(10))
+        if (RollDice(CriticalChance))
         {
             Console.Write("Critical! ");
             damage *= 2;
@@ -107,10 +127,6 @@ class Program
         if ((target & StatusEffect.Weakness) != 0)
         {
             damage *= 2;
-        }
-        if ((target & StatusEffect.Bleed) != 0)
-        {
-            damage += 5;
         }
         if ((attacker & StatusEffect.Dizzy) != 0 && RollDice(30))
         {
