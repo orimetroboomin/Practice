@@ -47,10 +47,8 @@ class Program
         while (playerHp > 0 && npcHp > 0)
         {
             PrintBattleStatus();
-            Console.WriteLine(Divider);
-            Console.WriteLine("\nEnter any key to attack!\n");
+            Console.WriteLine("Enter를 눌러 공격!");
             _ = Console.ReadLine();
-            Console.WriteLine(Divider);
             Attack();
             if (playerHp > 0 && npcHp > 0) EnemyAttack();
             Console.WriteLine(Divider);
@@ -65,15 +63,16 @@ class Program
 
     void Attack()
     {
+        Console.WriteLine("플레이어 턴");
         if ((playerStatus & StatusEffect.Bleed) != 0)
         {
-            Console.WriteLine("출혈 상태입니다. 5 데미지를 입습니다.");
             playerHp -= BleedDamage;
+            Console.WriteLine($"플레이어 출혈 상태입니다. {BleedDamage} 데미지를 입습니다. (플레이어 체력: {playerHp})");
             if (playerHp <= 0) return;
         }
         if ((playerStatus & StatusEffect.Stun) != 0)
         {
-            Console.WriteLine("기절 상태입니다. 턴을 넘깁니다.");
+            Console.WriteLine("플레이어 기절 상태입니다. 턴을 넘깁니다.");
             ClearPlayerEffect(StatusEffect.Stun);
             return;
         }
@@ -84,20 +83,22 @@ class Program
         AddNpcEffect(BleedChance, StatusEffect.Bleed);
         AddNpcEffect(DizzyChance, StatusEffect.Dizzy);
         npcHp -= ApplyEffects(damage, playerStatus, npcStatus);
+        Console.WriteLine($" (적 체력: {npcHp})");
         return;
     }
 
     void EnemyAttack()
     {
+        Console.WriteLine("\n적 턴");
         if ((npcStatus & StatusEffect.Bleed) != 0)
         {
-            Console.WriteLine("출혈 상태입니다. 5 데미지를 입습니다.");
             npcHp -= BleedDamage;
+            Console.WriteLine($"적 출혈 상태입니다. {BleedDamage} 데미지를 입습니다. (적 체력: {npcHp})");
             if (npcHp <= 0) return;
         }
         if ((npcStatus & StatusEffect.Stun) != 0)
         {
-            Console.WriteLine("기절 상태입니다. 턴을 넘깁니다.");
+            Console.WriteLine("적 기절 상태입니다. 턴을 넘깁니다.");
             ClearNpcEffect(StatusEffect.Stun);
             return;
         }
@@ -108,6 +109,7 @@ class Program
         AddPlayerEffect(BleedChance, StatusEffect.Bleed);
         AddPlayerEffect(DizzyChance, StatusEffect.Dizzy);
         playerHp -= ApplyEffects(damage, npcStatus, playerStatus);
+        Console.WriteLine($" (플레이어 체력: {playerHp})");
         return;
     }
 
@@ -133,7 +135,7 @@ class Program
             damage = 0;
             Console.Write("Missed! ");
         }
-        Console.WriteLine($"{damage} damage!");
+        Console.Write($"{damage} damage!");
         return damage;
     }
 
