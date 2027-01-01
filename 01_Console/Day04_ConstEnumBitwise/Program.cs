@@ -40,7 +40,7 @@ class Program
     {
         while (playerHp > 0 && npcHp > 0)
         {
-            PrintBattleStatus();// 게임 진행 현재 적과 나의 체력 상태이상 보여줌
+            PrintBattleStatus();
             Console.WriteLine(Divider);
             Console.WriteLine("\nEnter any key to attack!\n");
             _ = Console.ReadLine();
@@ -66,31 +66,12 @@ class Program
             return;
         }
         Console.Write("플레이어의 공격! ");
-        int damage = random.Next(MinDamage, MaxDamage + 1);
-        if (RollDice(10))
-        {
-            Console.Write("Critical! ");
-            damage *= 2;
-        }
+        int damage = RollDamage();
         AddNpcEffect(5, StatusEffect.Weakness);
         AddNpcEffect(5, StatusEffect.Stun);
         AddNpcEffect(10, StatusEffect.Bleed);
         AddNpcEffect(10, StatusEffect.Dizzy);
-        if ((npcStatus & StatusEffect.Weakness) != 0)
-        {
-            damage *= 2;
-        }
-        if ((npcStatus & StatusEffect.Bleed) != 0)
-        {
-            damage += 5;
-        }
-        if ((playerStatus & StatusEffect.Dizzy) != 0 && RollDice(30))
-        {
-            damage = 0;
-            Console.Write("Missed! ");
-        }
-        npcHp -= damage;
-        Console.WriteLine($"{damage} damage!");
+        npcHp -= ApplyEffects(damage, playerStatus, npcStatus);
     }
 
     void EnemyAttack()
@@ -102,31 +83,42 @@ class Program
             return;
         }
         Console.Write("적의 공격! ");
-        int damage = random.Next(5, 16);
+        int damage = RollDamage();
+        AddPlayerEffect(5, StatusEffect.Weakness);
+        AddPlayerEffect(5, StatusEffect.Stun);
+        AddPlayerEffect(10, StatusEffect.Bleed);
+        AddPlayerEffect(10, StatusEffect.Dizzy);
+        playerHp -= ApplyEffects(damage, npcStatus, playerStatus);
+    }
+
+    int RollDamage()
+    {
+        int damage = random.Next(MinDamage, MaxDamage + 1);
         if (RollDice(10))
         {
             Console.Write("Critical! ");
             damage *= 2;
         }
-        AddPlayerEffect(5, StatusEffect.Weakness);
-        AddPlayerEffect(5, StatusEffect.Stun);
-        AddPlayerEffect(10, StatusEffect.Bleed);
-        AddPlayerEffect(10, StatusEffect.Dizzy);
-        if ((playerStatus & StatusEffect.Weakness) != 0)
+        return damage;
+    }
+
+    int ApplyEffects(int damage, StatusEffect attacker, StatusEffect target)
+    {
+        if ((target & StatusEffect.Weakness) != 0)
         {
             damage *= 2;
         }
-        if ((playerStatus & StatusEffect.Bleed) != 0)
+        if ((target & StatusEffect.Bleed) != 0)
         {
             damage += 5;
         }
-        if ((npcStatus & StatusEffect.Dizzy) != 0 && RollDice(30))
+        if ((attacker & StatusEffect.Dizzy) != 0 && RollDice(30))
         {
             damage = 0;
             Console.Write("Missed! ");
         }
-        playerHp -= damage;
         Console.WriteLine($"{damage} damage!");
+        return damage;
     }
 
     void AddNpcEffect(int percent, StatusEffect effect)
